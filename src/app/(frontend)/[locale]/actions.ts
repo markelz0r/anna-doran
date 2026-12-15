@@ -251,9 +251,9 @@ export async function submitQuizLead(data: {
     await addToMailerLite(data.email, data.name, quizGroup, { bloating_type: data.resultType })
   }
   if (data.newsletterConsent) {
-    const recordId = await recordNewsletterSubscriber(data.email, { locale: data.locale, source: 'quiz' })
+    const record = await recordNewsletterSubscriber(data.email, { locale: data.locale, source: 'quiz' })
     if (newsletterGroup) {
-      await markMailerLiteOutcome(recordId, await addToMailerLite(data.email, data.name, newsletterGroup))
+      await markMailerLiteOutcome(record?.id, await addToMailerLite(data.email, data.name, newsletterGroup))
     }
   }
 
@@ -266,12 +266,13 @@ type NewsletterSource = 'newsletter-form' | 'enquiry-form' | 'quiz'
  * Records a newsletter opt-in on our own server, whichever form it came from.
  * Stored before MailerLite is contacted so a MailerLite outage cannot lose a
  * subscriber; the flag it sets shows which ones still need adding by hand.
- * Returns the record id, or undefined if the write failed.
+ * Returns the record id and whether the address is new, or undefined if the
+ * write failed.
  */
 async function recordNewsletterSubscriber(
   emailRaw: string,
   opts: { locale?: string; source: NewsletterSource },
-): Promise<string | number | undefined> {
+): Promise<{ id: string | number; isNew: boolean } | undefined> {
   const email = emailRaw.trim().toLowerCase()
   try {
     const payload = await getPayload({ config })
@@ -280,7 +281,7 @@ async function recordNewsletterSubscriber(
       where: { email: { equals: email } },
       limit: 1,
     })
-    if (existing.docs.length > 0) return existing.docs[0].id
+    if (existing.docs.length > 0) return { id: existing.docs[0].id, isNew: false }
 
     const created = await payload.create({
       collection: 'newsletter-subscribers',
@@ -292,7 +293,7 @@ async function recordNewsletterSubscriber(
         subscribedAt: new Date().toISOString(),
       },
     })
-    return created.id
+    return { id: created.id, isNew: true }
   } catch (err) {
     console.error('[Newsletter] failed to store subscriber:', err)
     return undefined
@@ -320,21 +321,53 @@ async function markMailerLiteOutcome(
   }
 }
 
+/** Tells Anna on Telegram that someone signed up to the newsletter. */
+async function sendNewsletterTelegram(data: { locale?: string; isNew: boolean; addedToMailerLite: boolean }) {
+  const token = process.env.TELEGRAM_BOT_TOKEN
+  const chatId = process.env.TELEGRAM_CHAT_ID
+  if (!token || !chatId) return
+
+  // No email address goes to Telegram: it stays in Payload on our own server and in MailerLite.
+  const lines = [
+    data.isNew ? '📬 New newsletter sign-up' : '📬 Newsletter sign-up (this address was already subscribed)',
+    '',
+    `🌐 Page: ${data.locale === 'ru' ? 'Russian' : 'English'}`,
+    data.addedToMailerLite
+      ? '✅ Added to MailerLite'
+      : '⚠️ Not added to MailerLite automatically, so please add it by hand',
+    '',
+    '🔗 Details: https://annadorandiet.com/admin → Newsletter Subscribers',
+  ]
+
+  try {
+    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: chatId, text: lines.join('\n') }),
+      signal: AbortSignal.timeout(5000),
+    })
+  } catch {
+    // Don't block the sign-up if Telegram fails
+  }
+}
+
 export async function submitNewsletter(data: { email: string; locale?: string }) {
-  const recordId = await recordNewsletterSubscriber(data.email, {
+  const record = await recordNewsletterSubscriber(data.email, {
     locale: data.locale,
     source: 'newsletter-form',
   })
-  if (recordId === undefined) return { success: false, reason: 'store_failed' }
+  if (record === undefined) return { success: false, reason: 'store_failed' }
 
   const newsletterGroup = process.env.MAILERLITE_NEWSLETTER_GROUP
-  if (!newsletterGroup) {
+  let result: MailerLiteResult = { ok: false, reason: 'config_missing' }
+  if (newsletterGroup) {
+    result = await addToMailerLite(data.email.trim().toLowerCase(), undefined, newsletterGroup)
+    await markMailerLiteOutcome(record.id, result)
+  } else {
     console.error('[Newsletter] MAILERLITE_NEWSLETTER_GROUP env var is not set')
-    return { success: true }
   }
 
-  const result = await addToMailerLite(data.email.trim().toLowerCase(), undefined, newsletterGroup)
-  await markMailerLiteOutcome(recordId, result)
+  await sendNewsletterTelegram({ locale: data.locale, isNew: record.isNew, addedToMailerLite: result.ok })
 
   // Their address is safely stored either way, so the signup has succeeded
   // from the subscriber's point of view.
@@ -373,12 +406,12 @@ export async function submitContact(data: {
     // Newsletter is a separate, optional opt-in: never subscribe without the tick.
     const newsletterGroup = process.env.MAILERLITE_NEWSLETTER_GROUP
     if (data.newsletterConsent) {
-      const recordId = await recordNewsletterSubscriber(data.email, {
+      const record = await recordNewsletterSubscriber(data.email, {
         locale: data.locale,
         source: 'enquiry-form',
       })
       if (newsletterGroup) {
-        await markMailerLiteOutcome(recordId, await addToMailerLite(data.email, data.name, newsletterGroup))
+        await markMailerLiteOutcome(record?.id, await addToMailerLite(data.email, data.name, newsletterGroup))
       }
     }
 
