@@ -16,6 +16,7 @@ export type Post = {
   updatedAt: string
   heroImage?: PostImage | string | null
   content: unknown
+  showContents?: boolean | null
 }
 
 export function formatPostDate(date: string) {
@@ -51,6 +52,13 @@ export function postHeadings(content: unknown) {
     .map((node) => nodeText(node))
     .filter((text) => text && text.toLowerCase() !== 'sources')
     .map((text) => ({ id: headingId(text), text }))
+}
+
+// "Christmas without the bloat: 6 simple tips from a dietitian" -> ["Christmas without the bloat:",
+// "6 simple tips from a dietitian"], so the article heading can show the part after the colon on its own line.
+export function titleLines(title: string): [string, string?] {
+  const index = title.indexOf(': ')
+  return index > 0 ? [title.slice(0, index + 1), title.slice(index + 2)] : [title]
 }
 
 // Keeps the focal point chosen on the image in the admin in view when a photo is cropped to a banner.

@@ -9,7 +9,7 @@ import type { SerializedBlockNode } from '@payloadcms/richtext-lexical'
 import { LinkJSXConverter, RichText, type JSXConvertersFunction } from '@payloadcms/richtext-lexical/react'
 import { Button } from '@/components/ui/button'
 import { Newsletter } from '@/components/sections/Newsletter'
-import { formatPostDate, headingId, imagePosition, nodeText, postHeadings, postImage, type Post } from '@/lib/posts'
+import { formatPostDate, headingId, imagePosition, nodeText, postHeadings, postImage, titleLines, type Post, type PostImage } from '@/lib/posts'
 import { ORGANIZATION_ID, PERSON_ID, SITE_URL } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
@@ -79,6 +79,21 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
         </aside>
       )
     },
+    illustration: ({ node }: { node: SerializedBlockNode }) => {
+      const { image, position = 'right' } = node.fields as { image?: PostImage | string | null; position?: string }
+      if (!image || typeof image !== 'object' || !image.url) return null
+      return (
+        <figure className={`blog-illustration blog-illustration-${position}`}>
+          <Image
+            src={image.url}
+            alt={image.alt || ''}
+            width={image.width ?? 600}
+            height={image.height ?? 600}
+            sizes={position === 'wide' ? '(max-width: 768px) 100vw, 768px' : '200px'}
+          />
+        </figure>
+      )
+    },
     steps: ({ node }: { node: SerializedBlockNode }) => {
       const { steps = [] } = node.fields as { steps?: { id?: string; label?: string; title: string; text?: string }[] }
       return (
@@ -132,7 +147,9 @@ export default async function BlogPostPage({ params }: { params: Params }) {
   const t = await getTranslations({ locale, namespace: 'blog' })
   const image = postImage(post)
   const url = `${SITE_URL}/en/blog/${post.slug}`
-  const headings = postHeadings(post.content)
+  const [mainTitle, subTitle] = titleLines(post.title)
+  // Articles saved before the "In this article" setting existed have no value, so they keep the list.
+  const headings = post.showContents === false ? [] : postHeadings(post.content)
 
   // BlogPosting structured data — helps search engines show the author and date.
   const jsonLd = {
@@ -160,7 +177,8 @@ export default async function BlogPostPage({ params }: { params: Params }) {
 
           <header className="mb-8">
             <h1 className="font-[family-name:var(--font-heading)] text-[32px] md:text-[42px] font-medium leading-tight text-foreground mb-4">
-              {post.title}
+              {mainTitle}
+              {subTitle && <span className="block">{subTitle}</span>}
             </h1>
             <p className="text-sm text-muted-foreground">
               {t('byline')} · <time dateTime={post.publishedDate}>{formatPostDate(post.publishedDate)}</time>

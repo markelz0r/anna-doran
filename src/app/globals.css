@@ -117,4 +117,19 @@
   .blog-steps-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-muted-foreground); }
   .blog-steps-title { font-weight: 600; line-height: 1.35; }
   .blog-steps-text { font-size: 15px; line-height: 1.6; color: var(--color-muted-foreground); }
+
+  /* Small pictures beside the text, and full-width decorative strips. Headings and boxes start
+     below a picture rather than beside it. */
+  .blog-content h2, .blog-tip, .blog-steps, .blog-table { clear: both; }
+  .blog-illustration { margin-bottom: 0; }
+  .blog-illustration img { border-radius: 0; }
+  .blog-illustration-right, .blog-illustration-left { width: 120px; margin-bottom: 8px; }
+  .blog-illustration-right { float: right; margin-left: 14px; }
+  .blog-illustration-left { float: left; margin-right: 14px; }
+  .blog-illustration-wide { clear: both; margin-top: 2em; }
+  @media (min-width: 768px) {
+    .blog-illustration-right, .blog-illustration-left { width: 180px; }
+    .blog-illustration-right { margin-left: 28px; }
+    .blog-illustration-left { margin-right: 28px; }
+  }
 }

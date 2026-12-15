@@ -31,6 +31,27 @@ const StepsBlock: Block = {
   ],
 }
 
+// A small picture beside the text, or a full-width decorative strip such as a garland.
+const IllustrationBlock: Block = {
+  slug: 'illustration',
+  labels: { singular: 'Picture beside text', plural: 'Pictures beside text' },
+  fields: [
+    { name: 'image', type: 'upload', relationTo: 'media', required: true },
+    {
+      name: 'position',
+      type: 'select',
+      defaultValue: 'right',
+      required: true,
+      options: [
+        { label: 'Small, on the right of the text', value: 'right' },
+        { label: 'Small, on the left of the text', value: 'left' },
+        { label: 'Full width (e.g. a decorative divider)', value: 'wide' },
+      ],
+      admin: { description: 'Put a small picture straight after a heading: it sits beside the paragraphs below it.' },
+    },
+  ],
+}
+
 // "Is low FODMAP right for me?" -> "is-low-fodmap-right-for-me"
 const slugify = (value: string) =>
   value
@@ -82,10 +103,10 @@ export const Posts: CollectionConfig = {
         features: ({ defaultFeatures }) => [
           ...defaultFeatures,
           EXPERIMENTAL_TableFeature(),
-          BlocksFeature({ blocks: [TipBlock, StepsBlock] }),
+          BlocksFeature({ blocks: [TipBlock, StepsBlock, IllustrationBlock] }),
         ],
       }),
-      admin: { description: 'Use the + menu to add a table, a green Tip box or Steps cards. Headings (H2) are listed automatically in "In this article" at the top.' },
+      admin: { description: 'Use the + menu to add a table, a green Tip box, Steps cards or a picture beside the text. Headings (H2) are listed automatically in "In this article" at the top.' },
     },
     {
       name: 'slug',
@@ -96,6 +117,16 @@ export const Posts: CollectionConfig = {
       admin: {
         position: 'sidebar',
         description: 'The article’s web address, e.g. bloating-after-eating → /en/blog/bloating-after-eating. Leave empty to create it from the title.',
+      },
+    },
+    {
+      name: 'showContents',
+      type: 'checkbox',
+      label: 'Show "In this article" list',
+      defaultValue: true,
+      admin: {
+        position: 'sidebar',
+        description: 'The list of headings at the top of the article. Untick it for short articles or ones whose headings are already numbered.',
       },
     },
     {
