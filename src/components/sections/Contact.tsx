@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { submitContact } from '@/app/(frontend)/[locale]/actions'
+import { HangingBaubles, Snowflakes } from '@/components/shared/Christmas'
 
 interface ContactProps {
   locale: string
@@ -56,7 +57,9 @@ export function Contact({ locale }: ContactProps) {
   const successKey = successKeyMap[preferredContact]
 
   return (
-    <section id="contacts" className="py-10 md:py-14 bg-card">
+    <section id="contacts" className="relative py-10 md:py-14 bg-card">
+      <Snowflakes side="right" />
+      <HangingBaubles side="left" />
       <div className="container mx-auto px-2 sm:px-4 max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start">
       <div>
         <SectionHeading className="text-left mb-4">{t('contact')}</SectionHeading>

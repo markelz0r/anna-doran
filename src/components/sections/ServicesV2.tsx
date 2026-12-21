@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { SectionHeading } from '@/components/shared/SectionHeading'
+import { HangingBaubles, Snowflakes } from '@/components/shared/Christmas'
 
 /* ─── Service card data (hardcoded for now — move to CMS later) ─── */
 const SERVICE_KEYS = ['discoveryCall', 'askDietitian', 'initialConsultation', 'coachingProgramme'] as const
@@ -24,7 +25,9 @@ export function ServicesV2({ locale }: ServicesV2Props) {
   const s = useTranslations('servicesV2')
 
   return (
-    <section id="services" className="py-10 md:py-14 bg-card">
+    <section id="services" className="relative py-10 md:py-14 bg-card">
+      <Snowflakes side="left" />
+      <HangingBaubles side="right" />
       <div className="container mx-auto px-2 sm:px-4">
         <SectionHeading>{t('services')}</SectionHeading>
 

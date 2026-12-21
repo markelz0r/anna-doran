@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { useTranslations, useLocale } from 'next-intl'
 import { ArrowRight, Instagram, Linkedin, Quote, Youtube } from 'lucide-react'
 import { YouTubeEmbed } from '@/components/shared/YouTubeEmbed'
+import { Snowflakes } from '@/components/shared/Christmas'
 
 interface AboutProps {
   about: {
@@ -40,7 +41,8 @@ export function About({ about, credentials, social = {} }: AboutProps) {
   // Negative scroll margin: menu links to #about land with the cards just under the
   // fixed header (rather than the section's top padding), so the whole section fits.
   return (
-    <section id="about" className="py-10 md:py-14 -scroll-mt-12 md:-scroll-mt-16">
+    <section id="about" className="relative py-10 md:py-14 -scroll-mt-12 md:-scroll-mt-16">
+      <Snowflakes side="left" />
       <div className="container mx-auto px-2 sm:px-4 max-w-6xl">
         {/* About Me - two column layout */}
         <div className="grid grid-cols-1 lg:grid-cols-[5fr_4fr] gap-4 sm:gap-6">

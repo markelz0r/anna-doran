@@ -133,3 +133,19 @@
     .blog-illustration-left { margin-right: 28px; }
   }
 }
+
+/* Christmas baubles (src/components/shared/Christmas.tsx) swing gently from their string */
+@keyframes xmas-sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+.xmas-sway { transform-origin: top center; animation: xmas-sway 4s ease-in-out infinite; }
+/* Snowflakes fade softly in and out */
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 0.9; transform: rotate(0deg) scale(1); }
+  50% { opacity: 0.45; transform: rotate(30deg) scale(0.9); }
+}
+.xmas-twinkle { animation: xmas-twinkle 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .xmas-sway, .xmas-twinkle { animation: none; }
+}

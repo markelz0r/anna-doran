@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect, useCallback } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { HangingBaubles, Snowflakes } from '@/components/shared/Christmas'
 
 // Shows the review text with its strongest phrases in bold.
 function withHighlights(text: string, phrases: string[] = []) {
@@ -171,7 +172,9 @@ export function Testimonials() {
     'hidden md:flex absolute top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white shadow-md items-center justify-center hover:bg-gray-50 transition-opacity disabled:opacity-0 disabled:pointer-events-none'
 
   return (
-    <section id="testimonials" className="py-10 md:py-14 bg-card">
+    <section id="testimonials" className="relative py-10 md:py-14 bg-card">
+      <Snowflakes side="right" />
+      <HangingBaubles side="left" />
       <div className="container mx-auto px-2 sm:px-4 max-w-6xl">
         <h2 className="font-[family-name:var(--font-heading)] text-[28px] sm:text-[36px] md:text-[42px] font-medium text-center text-foreground mb-4">
           {t('testimonials')}

@@ -5,6 +5,7 @@ import { useTranslations, useLocale } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { submitNewsletter } from '@/app/(frontend)/[locale]/actions'
+import { HangingBaubles } from '@/components/shared/Christmas'
 
 export function Newsletter() {
   const t = useTranslations('newsletter')
@@ -23,7 +24,8 @@ export function Newsletter() {
   }
 
   return (
-    <section id="newsletter" className="py-8 md:py-10 bg-muted/50">
+    <section id="newsletter" className="relative py-8 md:py-10 bg-muted/50">
+      <HangingBaubles side="right" />
       <div className="container mx-auto px-3 sm:px-4 max-w-4xl">
         <div className="grid grid-cols-1 md:grid-cols-[1.1fr_1fr] gap-5 md:gap-8 items-center">
           <div>

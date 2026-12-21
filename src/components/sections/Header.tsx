@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { LanguageToggle } from '@/components/shared/LanguageToggle'
 import { SocialIcons } from '@/components/shared/SocialIcons'
+import { ChristmasGarland } from '@/components/shared/Christmas'
 
 interface HeaderProps {
   settings: {
@@ -40,6 +41,7 @@ export function Header({ settings, locale }: HeaderProps) {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
+      <ChristmasGarland />
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <a href={`/${locale}`}>
           <Image
