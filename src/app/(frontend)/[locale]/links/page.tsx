@@ -6,43 +6,43 @@ import { Phone, Mail, ArrowRight } from 'lucide-react'
 const LINKS_EN = [
   {
     label: 'Take the FREE Bloating Quiz + Get a Meal Plan',
-    href: 'https://annadorandiet.com/en/quiz',
+    href: '/en/quiz',
     icon: '🎁',
     highlight: true,
   },
   {
     label: 'Book a Free Discovery Call',
-    href: 'https://annadorandiet.com/en#contacts',
+    href: '/en#contacts',
     icon: '📞',
   },
   {
     label: 'My Services & Pricing',
-    href: 'https://annadorandiet.com/en/services',
+    href: '/en/services',
     icon: '🥗',
   },
   {
     label: 'Subscribe to my Newsletter',
-    href: 'https://annadorandiet.com/en#newsletter',
+    href: '/en#newsletter',
     icon: '📬',
   },
   {
     label: 'Ask a Dietitian — £75',
-    href: 'https://annadorandiet.com/en/services',
+    href: '/en/services',
     icon: '💬',
   },
   {
     label: 'About Me',
-    href: 'https://annadorandiet.com/en/about',
+    href: '/en/about',
     icon: '👩‍⚕️',
   },
   {
     label: 'Courses & Resources',
-    href: 'https://annadorandiet.com/en/courses',
+    href: '/en/courses',
     icon: '📚',
   },
   {
-    label: 'Google Reviews',
-    href: 'https://share.google/ou9hbZ2uM952miCSr',
+    label: 'Trustpilot Reviews',
+    href: 'https://uk.trustpilot.com/review/annadorandiet.com',
     icon: '⭐',
   },
   {
@@ -65,33 +65,33 @@ const LINKS_EN = [
 const LINKS_RU = [
   {
     label: 'Записаться на бесплатную консультацию',
-    href: 'https://annadorandiet.com/ru#contacts',
+    href: '/ru#contacts',
     icon: '📞',
     highlight: true,
   },
   {
     label: 'Мои услуги и цены',
-    href: 'https://annadorandiet.com/ru/services',
+    href: '/ru/services',
     icon: '🥗',
   },
   {
     label: 'Вопрос диетологу — 8 800 ₽',
-    href: 'https://annadorandiet.com/ru/services',
+    href: '/ru/services',
     icon: '💬',
   },
   {
     label: 'Обо мне',
-    href: 'https://annadorandiet.com/ru/about',
+    href: '/ru/about',
     icon: '👩‍⚕️',
   },
   {
     label: 'Курсы и ресурсы',
-    href: 'https://annadorandiet.com/ru/courses',
+    href: '/ru/courses',
     icon: '📚',
   },
   {
-    label: 'Отзывы на Google',
-    href: 'https://share.google/ou9hbZ2uM952miCSr',
+    label: 'Отзывы на Trustpilot',
+    href: 'https://uk.trustpilot.com/review/annadorandiet.com',
     icon: '⭐',
   },
   {
@@ -157,12 +157,15 @@ export default async function LinksPage({ params }: { params: Promise<{ locale: 
 
       {/* Links */}
       <div className="w-full max-w-md flex flex-col gap-3">
-        {links.map((link, i) => (
+        {links.map((link, i) => {
+          // Pages on this site open in the same tab: Instagram's in-app
+          // browser handles new tabs badly. Other sites still open in a new tab.
+          const external = link.href.startsWith('http')
+          return (
           <a
             key={i}
             href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             className={`group flex items-center gap-3 w-full rounded-2xl px-5 py-4 transition-all duration-200 hover:scale-[1.02] hover:shadow-md ${
               link.highlight
                 ? 'bg-primary text-white shadow-sm hover:bg-primary/90'
@@ -175,7 +178,8 @@ export default async function LinksPage({ params }: { params: Promise<{ locale: 
             </span>
             <ArrowRight className={`h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity ${link.highlight ? 'text-white' : 'text-primary'}`} />
           </a>
-        ))}
+          )
+        })}
       </div>
 
       {/* Language toggle */}
