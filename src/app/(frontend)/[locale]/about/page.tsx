@@ -83,27 +83,23 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           </div>
         </div>
 
-        {/* Transformation videos */}
+        {/* Videos from Anna's YouTube channel (Shorts, so upright) */}
         <Separator className="my-8" />
         <h2 className="font-[family-name:var(--font-heading)] text-[28px] md:text-[36px] font-medium text-foreground mb-6">
-          {t('transformation')}
+          {t('videos')}
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-          <div className="relative rounded-2xl overflow-hidden bg-black">
-            <YouTubeEmbed
-              videoId="ecA9BnoHNEg"
-              title="Transformation video 1"
-              thumbnail="/images/video-ecA9BnoHNEg.jpg"
-            />
-          </div>
-          <div className="relative rounded-2xl overflow-hidden bg-black">
-            <YouTubeEmbed
-              videoId="2Kqh-p-FsYs"
-              title="Transformation video 2"
-              thumbnail="/images/video-2Kqh-p-FsYs.jpg"
-            />
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10 max-w-[320px] sm:max-w-xl lg:max-w-none mx-auto">
+          {['JQVm6QP8pRM', 'vNrctm-7ovw', 'fAcXYPRQMbg', 'ZeD1DP-eI4c'].map((id, i) => (
+            <div key={id} className="relative rounded-2xl overflow-hidden bg-black">
+              <YouTubeEmbed
+                videoId={id}
+                title={`${t('videos')} ${i + 1}`}
+                thumbnail={`/images/short-cover-${id}.jpg`}
+                vertical
+              />
+            </div>
+          ))}
         </div>
 
         {/* Education Timeline */}

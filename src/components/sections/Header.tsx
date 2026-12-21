@@ -32,8 +32,7 @@ export function Header({ settings, locale }: HeaderProps) {
     { label: t('home'), href: `/${locale}` },
     { label: t('services'), href: `/${locale}#services` },
     { label: t('about'), href: `/${locale}#about` },
-    { label: t('faq'), href: `/${locale}/faq` },
-    { label: t('contacts'), href: `/${locale}#contacts` },
+    // FAQ and Contacts live in the footer only (Anna's choice, Dec 2026).
     { label: t('courses'), href: `/${locale}/courses` },
     // The blog is English-only, so the Russian menu doesn't link to it.
     ...(locale === 'en' ? [{ label: t('blog'), href: '/en/blog' }] : []),

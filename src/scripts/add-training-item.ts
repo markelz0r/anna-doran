@@ -2,8 +2,8 @@ import 'dotenv/config'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 
-const NEW_ITEM_EN = 'The Fifth Annual Dietetic Gastroenterology Symposium (2026)'
-const NEW_ITEM_RU = 'Пятая ежегодная конференция по диетологии в гастроэнтерологии (2026)'
+const NEW_ITEM_EN = 'Training in running Low FODMAP group sessions for the management of IBS (2026)'
+const NEW_ITEM_RU = 'Обучение проведению групповых занятий по диете Low FODMAP при СРК (2026)'
 
 function richTextParagraphs(paragraphs: string[]) {
   return {
