@@ -60,6 +60,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         url: SITE_URL,
         logo: `${SITE_URL}/images/logo-color.png`,
         email: 'contact@annadorandiet.com',
+        // All consultations are online, so the practice serves the whole UK.
+        areaServed: { '@type': 'Country', name: 'United Kingdom' },
         founder: { '@id': PERSON_ID },
         sameAs: [profiles.instagram, profiles.youtube, profiles.tiktok].filter(Boolean),
       },
@@ -85,6 +87,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         subtitle={heroT('tagline')}
         ctaText={heroT('cta')}
         trustBadges={[
+          heroT('trustOnline'),
           heroT('trustHcpc'),
           heroT('trustBda'),
           heroT('trustInsurers'),

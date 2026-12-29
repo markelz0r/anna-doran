@@ -1,6 +1,6 @@
 /**
  * Updates the "About me" card on the home page (about-content.credentials): opens with
- * Anna's specialism and her private practice in Norwich, Norfolk, then her NHS work,
+ * Anna's specialism and her private practice (based in Norwich, all online), then her NHS work,
  * then her personal story.
  *
  * Local:      npx cross-env PAYLOAD_CONFIG_PATH=payload.config.ts npx tsx src/scripts/update-about-intro.ts
@@ -41,9 +41,9 @@ const EN_PARAGRAPHS: Paragraph[] = [
   [
     "Hi, I'm Anna, a ",
     { text: 'Gastroenterology Specialist Dietitian', bold: true },
-    ' registered with the HCPC (the UK regulator for health professionals), with a particular interest in the gut–brain axis and the gut–skin connection. Alongside my part-time NHS role, I run a private practice ',
-    { text: 'in Norwich, Norfolk', bold: true },
-    ', supporting clients locally and online across the UK.',
+    ' registered with the HCPC (the UK regulator for health professionals), with a particular interest in the gut–brain axis and the gut–skin connection. Alongside my part-time NHS role, I run a private practice based in Norwich, Norfolk, ',
+    { text: 'seeing clients online across the UK', bold: true },
+    '.',
   ],
   [
     'In the NHS, I support patients with a wide range of complex digestive conditions, including IBS, inflammatory bowel disease, coeliac disease, stoma management, fatty liver disease and functional gut disorders. I bring the same evidence-based approach to my private clients.',
@@ -57,9 +57,9 @@ const RU_PARAGRAPHS: Paragraph[] = [
   [
     'Привет, я Анна — ',
     { text: 'диетолог-гастроэнтеролог', bold: true },
-    ' с регистрацией в HCPC (британский регулятор медицинских специалистов), с особым интересом к оси «кишечник — мозг» и связи кишечника и кожи. Помимо работы в NHS на неполный день, я веду частную практику ',
-    { text: 'в Норвиче (графство Норфолк)', bold: true },
-    ' и консультирую клиентов как лично, так и онлайн по всей Великобритании.',
+    ' с регистрацией в HCPC (британский регулятор медицинских специалистов), с особым интересом к оси «кишечник — мозг» и связи кишечника и кожи. Помимо работы в NHS на неполный день, я веду частную практику в Норвиче (графство Норфолк) и ',
+    { text: 'консультирую клиентов онлайн по всей Великобритании', bold: true },
+    '.',
   ],
   [
     'В NHS (Национальная служба здравоохранения Великобритании) я помогаю пациентам со сложными заболеваниями пищеварительной системы — включая СРК, воспалительные заболевания кишечника (болезнь Крона, язвенный колит), целиакию, жировую болезнь печени и функциональные расстройства ЖКТ, а также пациентам со стомой. Тот же научно обоснованный подход я применяю и в работе с частными клиентами.',
