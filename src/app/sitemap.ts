@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic'
 
 // Public pages that exist in both languages. Left out on purpose: /consent (a form
 // for booked clients) and /links (a link-in-bio copy of the menu).
-const PAGES = ['', '/services', '/about', '/faq', '/courses', '/quiz', '/terms', '/privacy-policy', '/cookie-policy']
+const PAGES = ['', '/services', '/about', '/faq', '/courses', '/terms', '/privacy-policy', '/cookie-policy']
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = PAGES.flatMap((path) => {
@@ -24,8 +24,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
   })
 
-  // The blog is English-only, so its entries have no Russian alternates.
-  const blog: MetadataRoute.Sitemap = [{ url: `${SITE_URL}/en/blog` }]
+  // The quiz and the blog are English-only, so their entries have no Russian alternates.
+  // (/ru/quiz is only a note pointing to the English quiz, and is kept out of Google.)
+  const blog: MetadataRoute.Sitemap = [{ url: `${SITE_URL}/en/quiz` }, { url: `${SITE_URL}/en/blog` }]
   try {
     const payload = await getPayload({ config })
     const { docs } = await payload.find({

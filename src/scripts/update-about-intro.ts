@@ -41,7 +41,7 @@ const EN_PARAGRAPHS: Paragraph[] = [
   [
     "Hi, I'm Anna, a ",
     { text: 'Gastroenterology Specialist Dietitian', bold: true },
-    ' registered with the HCPC, with a particular interest in the gut–brain axis and the gut–skin connection. Alongside my part-time NHS role, I run a private practice ',
+    ' registered with the HCPC (the UK regulator for health professionals), with a particular interest in the gut–brain axis and the gut–skin connection. Alongside my part-time NHS role, I run a private practice ',
     { text: 'in Norwich, Norfolk', bold: true },
     ', supporting clients locally and online across the UK.',
   ],
@@ -57,7 +57,7 @@ const RU_PARAGRAPHS: Paragraph[] = [
   [
     'Привет, я Анна — ',
     { text: 'диетолог-гастроэнтеролог', bold: true },
-    ' с регистрацией HCPC, с особым интересом к оси «кишечник — мозг» и связи кишечника и кожи. Помимо работы в NHS на неполный день, я веду частную практику ',
+    ' с регистрацией в HCPC (британский регулятор медицинских специалистов), с особым интересом к оси «кишечник — мозг» и связи кишечника и кожи. Помимо работы в NHS на неполный день, я веду частную практику ',
     { text: 'в Норвиче (графство Норфолк)', bold: true },
     ' и консультирую клиентов как лично, так и онлайн по всей Великобритании.',
   ],

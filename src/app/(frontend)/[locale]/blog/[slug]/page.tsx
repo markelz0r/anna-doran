@@ -120,7 +120,8 @@ export async function generateMetadata({ params }: { params: Params }) {
   const image = postImage(post)
   const url = `${SITE_URL}/en/blog/${post.slug}`
   return {
-    title: `${post.title} | Anna Doran, Dietitian`,
+    // Google shows about 60 characters of a title, so the name is only added when it fits.
+    title: post.title.length <= 46 ? `${post.title} | Anna Doran` : post.title,
     description: post.excerpt,
     alternates: { canonical: url },
     openGraph: {

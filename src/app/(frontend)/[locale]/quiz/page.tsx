@@ -1,4 +1,4 @@
-import { pageAlternates } from '@/lib/site'
+import { SITE_URL } from '@/lib/site'
 import { QuizForm } from './QuizForm'
 import { pageMeta } from '@/lib/page-meta'
 
@@ -12,7 +12,12 @@ import { pageMeta } from '@/lib/page-meta'
  */
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  return { ...pageMeta(locale, 'quiz'), alternates: pageAlternates(locale, '/quiz') }
+  // The quiz is English-only: /ru/quiz is just a note pointing to it, so it stays out
+  // of Google and the English page doesn't claim a Russian version.
+  if (locale === 'ru') {
+    return { ...pageMeta(locale, 'quiz'), robots: { index: false, follow: true } }
+  }
+  return { ...pageMeta(locale, 'quiz'), alternates: { canonical: `${SITE_URL}/en/quiz` } }
 }
 
 export default function QuizPage() {

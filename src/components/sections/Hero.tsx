@@ -81,9 +81,12 @@ export function Hero({ name, title, heading, subtitle, ctaText, trustBadges = []
         <div className="container mx-auto px-4 grid grid-cols-2 gap-0 items-stretch max-w-7xl">
           {/* Left column */}
           <div className="flex flex-col justify-center py-12 pr-12 bg-card rounded-3xl p-10 my-4">
-            <h1 className="font-[family-name:var(--font-heading)] text-[34px] font-medium text-foreground mb-4 uppercase tracking-wide leading-tight">
+            {/* The phone layout above holds the page's one <h1>. This copy is only shown
+                on wide screens, so it is still a level-1 heading for screen readers but
+                not a second <h1> tag for search engines. */}
+            <div role="heading" aria-level={1} className="font-[family-name:var(--font-heading)] text-[34px] font-medium text-foreground mb-4 uppercase tracking-wide leading-tight">
               {heading}
-            </h1>
+            </div>
             <p className="text-[17px] text-primary font-medium mb-6 leading-relaxed">
               {subtitle}
             </p>
